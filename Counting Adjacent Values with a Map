@@ -1,0 +1,29 @@
+#include <iostream>
+#include <map>
+#include <algorithm>
+using namespace std;
+
+int findLHS(int nums[], int n) {
+    map<int, int> ct;
+    for (int i = 0; i < n; i++)
+        ct[nums[i]]++;
+
+    int best = 0;
+    for (auto& p : ct) {
+        int x = p.first;
+        if (ct.count(x + 1))                      
+            best = max(best, ct[x] + ct[x + 1]);
+    }
+    return best;
+}
+
+int main() {
+    int a[] = {1, 3, 2, 2, 5, 2, 3, 7};
+    int b[] = {1, 2, 3, 4};
+    int c[] = {1, 1, 1, 1};
+
+    cout << findLHS(a, 8) << endl;   
+    cout << findLHS(b, 4) << endl;   
+    cout << findLHS(c, 4) << endl;   
+    return 0;
+}
