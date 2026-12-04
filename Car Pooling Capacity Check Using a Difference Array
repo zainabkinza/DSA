@@ -1,0 +1,28 @@
+#include <iostream>
+#include <vector>
+using namespace std;
+
+bool carPooling(vector<vector<int>>& trips, int capacity) {
+    vector<int> change(1000, 0);   
+
+    for (auto& t : trips) {
+        change[t[1]] += t[0];   
+        change[t[2]] -= t[0];    
+    }
+
+    int load = 0;
+    for (int i = 0; i < 1000; i++) {
+        load += change[i];      
+        if (load > capacity) return false;
+    }
+    return true;
+}
+
+int main() {
+    vector<vector<int>> trips = {{2, 1, 5}, {3, 3, 7}};
+
+    cout << boolalpha;
+    cout << carPooling(trips, 4) << endl; 
+    cout << carPooling(trips, 5) << endl; 
+    return 0;
+}
