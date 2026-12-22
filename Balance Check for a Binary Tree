@@ -1,0 +1,70 @@
+#include <iostream>
+using namespace std;
+
+class Node {
+public:
+    int data;
+    Node* left;
+    Node* right;
+    Node(int value) {
+        data = value;
+        left = nullptr;
+        right = nullptr;
+    }
+};
+
+int checkHeight(Node* node) {
+    if (node == nullptr) {
+        return 0;
+    }
+    int lh = checkHeight(node->left);
+    if (lh == -1) {
+        return -1;
+    }
+    int rh = checkHeight(node->right);
+    if (rh == -1) {
+        return -1;
+    }
+
+    int diff = lh - rh;
+    if (diff < 0) {
+        diff = -diff;
+    }
+    if (diff > 1) {
+        return -1;
+    }
+
+    if (lh > rh) {
+        return lh + 1;
+    }
+    return rh + 1;
+}
+
+int main() {
+    Node* t1 = new Node(3);
+    t1->left = new Node(9);
+    t1->right = new Node(20);
+    t1->right->left = new Node(15);
+    t1->right->right = new Node(7);
+
+    if (checkHeight(t1) != -1) {
+        cout << "Tree 1 is balanced" << endl;
+    } else {
+        cout << "Tree 1 is not balanced" << endl;
+    }
+
+    Node* t2 = new Node(1);
+    t2->left = new Node(2);
+    t2->right = new Node(2);
+    t2->left->left = new Node(3);
+    t2->left->right = new Node(3);
+    t2->left->left->left = new Node(4);
+    t2->left->left->right = new Node(4);
+
+    if (checkHeight(t2) != -1) {
+        cout << "Tree 2 is balanced" << endl;
+    } else {
+        cout << "Tree 2 is not balanced" << endl;
+    }
+    return 0;
+}
