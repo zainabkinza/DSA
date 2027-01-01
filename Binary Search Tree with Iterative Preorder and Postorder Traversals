@@ -1,0 +1,84 @@
+#include <iostream>
+#include <stack>
+using namespace std;
+
+struct Node {
+    int val;
+    Node *left, *right;
+    Node(int v) {
+        val = v;
+        left = NULL;
+        right = NULL;
+    }
+};
+
+Node* insert(Node* root, int v) {
+    if (!root) {
+        return new Node(v);
+    }
+    if (v < root->val) {
+        root->left = insert(root->left, v);
+    } else {
+        root->right = insert(root->right, v);
+    }
+    return root;
+}
+
+void preorder(Node* root) {
+    if (!root) {
+        return;
+    }
+    stack<Node*> s;
+    s.push(root);
+    while (!s.empty()) {
+        Node* n = s.top();
+        s.pop();
+        cout << n->val << " ";
+        if (n->right) {
+            s.push(n->right);
+        }
+        if (n->left) {
+            s.push(n->left);
+        }
+    }
+    cout << endl;
+}
+
+void postorder(Node* root) {
+    if (!root) {
+        return;
+    }
+    stack<Node*> s1, s2;
+    s1.push(root);
+    while (!s1.empty()) {
+        Node* n = s1.top();
+        s1.pop();
+        s2.push(n);
+        if (n->left) {
+            s1.push(n->left);
+        }
+        if (n->right) {
+            s1.push(n->right);
+        }
+    }
+    while (!s2.empty()) {
+        cout << s2.top()->val << " ";
+        s2.pop();
+    }
+    cout << endl;
+}
+
+int main() {
+    Node* root = NULL;
+    int a[] = {50, 30, 20, 40, 70, 60, 80};
+
+    for (int i = 0; i < 7; i++) {
+        root = insert(root, a[i]);
+    }
+
+    cout << "Preorder:  ";
+    preorder(root);
+    cout << "Postorder: ";
+    postorder(root);
+    return 0;
+}
